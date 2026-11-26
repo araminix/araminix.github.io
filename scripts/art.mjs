@@ -49,6 +49,27 @@ export const libArt = () => `
   <g class="art-note"><rect x="120" y="300" width="360" height="40" rx="20"/><text x="300" y="325" class="art-s mid">heartbeats · resumable reconnects · Result&lt;T, E&gt;</text></g>
 </svg>`;
 
+/** @araminix/arango-dao: a model and its views, turned into validated AQL and transactions. */
+export const daoArt = () => `
+<svg viewBox="0 0 600 360" class="art" role="img" aria-label="A model with its views passes through the query builder and the transaction layer of arango-dao to ArangoDB; every answer comes back validated, as a Result">
+  ${box(16, 40, 132, 250, "Your service", "models and views")}
+  <text x="30" y="118" class="art-s">card</text><text x="30" y="140" class="art-s">table · list</text><text x="30" y="162" class="art-s">search</text><text x="30" y="184" class="art-s">mutations</text>
+  ${box(176, 18, 248, 294, "arango-dao", "typed end to end", "outer")}
+  ${[
+      ["Views", "fields · filter · sort · pages", 76],
+      ["Query builder", "AQL · bind variables", 132],
+      ["Transactions", "stream or server-side", 188],
+      ["Structure builder", "collections · indexes", 244],
+  ]
+      .map(([title, sub, y]) => box(192, y, 216, 48, title, sub, "worker"))
+      .join("")}
+  ${box(452, 40, 132, 250, "ArangoDB", "documents · edges")}
+  <text x="466" y="118" class="art-s">indexes</text><text x="466" y="140" class="art-s">analyzers</text><text x="466" y="162" class="art-s">ArangoSearch</text><text x="466" y="184" class="art-s">graphs</text>
+  <line x1="148" y1="130" x2="192" y2="130" class="lane a out"/><line x1="408" y1="156" x2="452" y2="156" class="lane b out"/>
+  <line x1="408" y1="212" x2="452" y2="212" class="lane c both"/><line x1="148" y1="230" x2="192" y2="230" class="lane d in"/>
+  <g class="art-note"><rect x="120" y="318" width="360" height="36" rx="18"/><text x="300" y="341" class="art-s mid">io-ts validation · Result&lt;T, QueryError&gt; · no eval</text></g>
+</svg>`;
+
 /** @araminix/platform: browsers, a hardened endpoint, one worker per app, agents. */
 export const platformArt = () => `
 <svg viewBox="0 0 600 380" class="art" role="img" aria-label="Browsers connect through a hardened endpoint; every app runs in its own worker thread; agents connect through workers of their own">

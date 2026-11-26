@@ -6,19 +6,19 @@ export const site = {
     github: "https://github.com/araminix",
     tagline: "Where serenity meets speed.",
     summary:
-        "Araminix is the open-source work of Amin Abbasi in one place: zero-crash streaming runtimes, real-time actor platforms, software for power plants and the protocols they speak, and ten years of backend architecture in libraries, studies and starters. Typed end to end, tested at every level and documented like products.",
-    description: "Araminix is Amin Abbasi's open-source work: plantline, Gridlingo, @araminix/platform and @araminix/lib, the gach library, micro-service starters and architecture studies.",
+        "Araminix is the open-source work of Amin Abbasi in one place: zero-crash streaming runtimes, real-time actor platforms, software for power plants and the protocols they speak, a private viewer for medical records, and ten years of backend architecture in libraries, studies and starters. Typed end to end, tested at every level and documented like products.",
+    description: "Araminix is Amin Abbasi's open-source work: plantline, Gridlingo, MedView, @araminix/platform, @araminix/lib and @araminix/arango-dao, the gach library, micro-service starters and architecture studies.",
     location: "Türkiye",
 };
 
 export const stats = [
-    { value: "4", label: "flagship products" },
+    { value: "6", label: "flagship products" },
     { value: "2.6k+", label: "npm downloads last month", live: "npm-total" },
     { value: "1,800+", label: "automated tests in the products" },
     { value: "10+", label: "years building backends" },
 ];
 
-/** The four products, largest story first. `media` names a picture set or an illustration in art.mjs. */
+/** The six products: the web apps first, then the packages. `media` names a picture set or an illustration in art.mjs. */
 export const products = [
     {
         id: "plantline",
@@ -65,6 +65,29 @@ export const products = [
         media: "gridlingo",
     },
     {
+        id: "medview",
+        name: "MedView",
+        kind: "Web app · Medical records",
+        tagline: "Open and understand a hospital file, without it ever leaving your computer.",
+        text: "A free viewer for the files hospitals and labs hand out. Drop a FHIR, HL7 v2 or C-CDA file and get a clean clinical report, a body map, a diagram of how everything in the file is linked, and a summary in everyday words. There is no server and no account: the file is read in the browser, on the device, and is gone when the tab closes.",
+        points: [
+            ["Three formats, one report", "FHIR R4 and R5 in JSON or XML, HL7 v2 messages and US C-CDA documents, zipped or not, recognised by themselves; a damaged file still opens, with the lines that could not be read listed."],
+            ["For clinicians", "Allergies pinned at the top, abnormal results first with their reference ranges drawn, a body map that filters the report, medications, visits on a timeline and a one-page print."],
+            ["For patients", "My Summary says what stands out, how urgent it is and what food and habits can help, in plain words. It names no medicine and is not a diagnosis; when a result is dangerous it says to get medical help now."],
+            ["For developers", "The file as a graph with PNG and SVG export, FHIRPath queries on the source, and a scrubber that replaces names, dates and identifiers while keeping the file valid."],
+            ["Private, and tested to be", "A strict content security policy, works offline once opened, and a test in CI that fails the build if a single request is made after the page has loaded."],
+            ["For everyone", "English, Persian and Turkish; Persian right to left with Jalali dates and Persian digits; light and dark themes, phones and tablets, keyboard and screen-reader use."],
+        ],
+        tech: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Web Workers", "React Flow", "FHIRPath", "PWA", "Vitest", "Playwright"],
+        links: [
+            { label: "Open the app", href: "https://araminix.github.io/medview/", primary: true, icon: "arrow-up-right" },
+            { label: "Source", href: "https://github.com/araminix/medview", icon: "github" },
+        ],
+        repo: "araminix/medview",
+        version: "0.1.0",
+        media: "medview",
+    },
+    {
         id: "platform",
         name: "@araminix/platform",
         kind: "npm package · Node.js runtime",
@@ -109,13 +132,36 @@ export const products = [
         version: "3.1.0",
         media: "lib",
     },
+    {
+        id: "arango-dao",
+        name: "@araminix/arango-dao",
+        kind: "npm package · Node.js and ArangoDB",
+        tagline: "A type-safe data layer and AQL query builder for ArangoDB.",
+        text: "The data layer of the Araminix stack. Describe a collection once, as a model with views, and get typed tables, lists and full-text search from it, with filters, sorting and pages checked by the compiler. Every answer from the database is validated at run time and returned as a Result from @araminix/lib, never thrown.",
+        points: [
+            ["Queries that compose", "AQL written as tagged templates: bind variables are made for you, one view can be used inside another, cycles are detected, and each result is decoded with io-ts."],
+            ["Views in layers", "A card view projects the fields a screen needs and infers their types; a collection view adds tables, lists and ArangoSearch full-text search with typed filter, sort, pagination and soft delete."],
+            ["The database, declared", "Document and edge collections, persistent, geo, TTL and inverted indexes, analyzers and search views, created or updated by one call that is safe to repeat."],
+            ["Transactions", "Stream transactions run in Node.js, check their output before they commit and nest inside one another; for ArangoDB 3.x, mutations compile to one server-side transaction without eval."],
+            ["A clean shutdown", "Periodic jobs that can be aborted, a warning for slow or large queries, and one close call that ends them all."],
+        ],
+        tech: ["TypeScript", "ArangoDB", "arangojs 10+", "AQL", "ArangoSearch", "io-ts", "fp-ts", "Node.js 22+", "node:test"],
+        links: [
+            { label: "npm", href: "https://www.npmjs.com/package/@araminix/arango-dao", primary: true, icon: "package" },
+            { label: "Source", href: "https://github.com/araminix/arango-dao", icon: "github" },
+        ],
+        repo: "araminix/arango-dao",
+        npm: "@araminix/arango-dao",
+        version: "1.1.0",
+        media: "arangoDao",
+    },
 ];
 
 export const capabilities = [
     ["radio-tower", "Real-time systems", "Multiplexed WebSocket protocols, actor runtimes and streaming pipelines that keep their promises under load and across network drops."],
     ["server", "Resilient backends", "Worker isolation, backpressure, timeouts and typed results instead of exceptions, in Node.js, Go and .NET."],
     ["zap", "Software for energy", "Single-line diagrams, DWG/DXF processing and GIS placement for solar, wind, storage, hydro and grid projects, and the device protocols of the grid explained byte by byte."],
-    ["shield-check", "Security by design", "Hardened sessions and uploads, content security policies, audits and their fixes, shipped as part of the work, not after it."],
+    ["shield-check", "Security and privacy by design", "Hardened sessions and uploads, content security policies, and apps such as MedView that read sensitive files entirely on the device, with tests that prove nothing leaves it."],
     ["code-xml", "The modern web platform", "WebAssembly, canvas and SVG rendering at scale, right-to-left languages, and privacy by default."],
     ["test-tube-diagonal", "Quality you can measure", "Tests at every level, CI limits on time, memory and size, and documentation written as part of the product."],
 ];
@@ -213,7 +259,7 @@ export const founder = {
     role: "Founder · Lead backend architect",
     text: [
         "Araminix is Amin Abbasi's own organisation, owned by the same GitHub account as every repository on this page: the runtimes, protocols and tools Amin wanted to build on, published, tested and documented.",
-        "Amin is a lead backend architect with more than ten years in Node.js, distributed systems and real-time pipelines, across manufacturing, energy, trading, healthcare and social platforms. A surveying engineer by training, at home with coordinates, maps and CAD, which plantline puts to work, and years in energy software, which Gridlingo shares.",
+        "Amin is a lead backend architect with more than ten years in Node.js, distributed systems and real-time pipelines, across manufacturing, energy, trading, healthcare and social platforms. A surveying engineer by training, at home with coordinates, maps and CAD, which plantline puts to work, years in energy software, which Gridlingo shares, and years with healthcare data, which MedView opens up.",
     ],
     numbers: [
         ["10+", "years building backends"],

@@ -1,6 +1,6 @@
 // Builds index.html and the repository covers from content.mjs. No dependencies: `node scripts/build.mjs`.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { boilerplateArt, cover, heroArt, icon, libArt, platformArt } from "./art.mjs";
+import { boilerplateArt, cover, daoArt, heroArt, icon, libArt, platformArt } from "./art.mjs";
 import { capabilities, featured, founder, principles, products, repos, site, stack, stats, writing } from "./content.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -31,6 +31,25 @@ const gridlingoMedia = () => `
   </figure>
   <figure class="frame phone"><img src="assets/img/gridlingo/phone.webp" alt="A Gridlingo lesson on IEC 60870-5-104 on a phone, in Persian, right to left" width="412" height="839" loading="lazy"></figure>
 </div>`;
+
+const medviewMedia = () => `
+<div class="shots">
+  <figure class="frame back"><img src="assets/img/medview/map.webp" alt="MedView's visual map: a patient linked to two visits and the abnormal results found at each" width="1440" height="900" loading="lazy"></figure>
+  <figure class="frame front">
+    <img class="only-light" src="assets/img/medview/report.webp" alt="MedView's report: abnormal results first with their reference ranges, active conditions, allergies and a body map" width="1440" height="900" loading="lazy">
+    <img class="only-dark" src="assets/img/medview/report-dark.webp" alt="The same report in the dark theme" width="1440" height="900" loading="lazy">
+  </figure>
+  <figure class="frame phone"><img src="assets/img/medview/phone.webp" alt="MedView's plain-language summary on a phone, in Persian, right to left" width="412" height="839" loading="lazy"></figure>
+</div>`;
+
+const daoCode = `<pre class="code" aria-label="A typed, filtered and sorted page of users"><code><span class="k">const</span> page = (<span class="k">await</span> users.<span class="f">collection</span>({
+    query: <span class="t">COLLECTION_QUERY</span>.TABLE,
+    schema: { email: card.schema.email },
+    filter: (s) =&gt; filter.<span class="f">like</span>(s.name, <span class="s">'ada'</span>),
+    sort: (s) =&gt; <span class="f">sort</span>().<span class="f">asc</span>(s.name),
+    page: { current: <span class="n">1</span>, limit: <span class="n">20</span> },
+}).<span class="f">query</span>()).<span class="f">unwrap</span>();
+<span class="c">// Result&lt;Page, QueryError&gt;, never a throw</span></code></pre>`;
 
 const libCode = `<pre class="code" aria-label="A stream opened over a socket"><code><span class="k">const</span> socket = (<span class="k">await</span> client.<span class="f">connect</span>(<span class="s">'chat'</span>, <span class="s">'room-42'</span>)).<span class="f">unwrap</span>();
 <span class="k">const</span> opened = <span class="k">await</span> socket.<span class="f">outgoingStream</span>&lt;<span class="t">Topic</span>, <span class="t">string</span>, <span class="t">string</span>&gt;(
@@ -67,7 +86,9 @@ const media = {
     plantline: plantlineMedia,
     gridlingo: gridlingoMedia,
     platform: () => `<div class="art-card">${platformArt()}</div>`,
+    medview: medviewMedia,
     lib: () => `<div class="art-card">${libArt()}${libCode}</div>`,
+    arangoDao: () => `<div class="art-card">${daoArt()}${daoCode}</div>`,
     gach: gachMedia,
     boilerplates: () => `<div class="art-card">${boilerplateArt()}</div>`,
 };
@@ -182,9 +203,9 @@ const html = `<!doctype html>
 
 <section class="section" id="products">
   <div class="wrap">
-    <header class="section-head"><p class="eyebrow">Products</p><h2>Four products, one standard</h2><p>Two tools for the people who build and run the grid, and the runtime and protocol underneath real-time applications: each built to the same bar of typing, testing and documentation.</p></header>
+    <header class="section-head"><p class="eyebrow">Products</p><h2>Six products, one standard</h2><p>Two tools for the people who build and run the grid, a private viewer for medical records, and the runtime, protocol and data layer underneath real-time applications: each built to the same bar of typing, testing and documentation.</p></header>
     ${products.map(productBlock).join("")}
-    <aside class="stack-note reveal">${icon("workflow", 22)}<p><b>How they fit together.</b> <code>@araminix/lib</code> is the wire: typed streams over one WebSocket, in the browser and in Node.js. <code>@araminix/platform</code> is the server built on it: apps in their own workers, a server-driven UI, and agents for devices and services. plantline and Gridlingo show the same care in products engineers use directly.</p></aside>
+    <aside class="stack-note reveal">${icon("workflow", 22)}<p><b>How they fit together.</b> <code>@araminix/lib</code> is the wire: typed streams over one WebSocket, in the browser and in Node.js. <code>@araminix/platform</code> is the server built on it: apps in their own workers, a server-driven UI, and agents for devices and services. <code>@araminix/arango-dao</code> is the data layer: typed ArangoDB queries and transactions that return the same <code>Result</code>. plantline, Gridlingo and MedView show the same care in products people use directly.</p></aside>
   </div>
 </section>
 
@@ -230,7 +251,7 @@ const html = `<!doctype html>
 <section class="section" id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <h2>Building something real-time, or software for power plants?</h2>
+      <h2>Building something real-time, or software for power plants or health records?</h2>
       <p>Open an issue on any repository, or write to Amin through amin-abbasi.github.io or on X.</p>
       <div class="actions"><a class="btn primary big" href="${site.github}" rel="noopener" target="_blank">${icon("github", 18)}Araminix on GitHub</a><a class="btn big" href="https://amin-abbasi.github.io/" rel="noopener" target="_blank">${icon("globe", 18)}amin-abbasi.github.io</a></div>
     </div>
@@ -242,7 +263,7 @@ const html = `<!doctype html>
   <div class="wrap footer-in">
     <a class="brand" href="#top"><img src="assets/img/icon-64.png" width="28" height="28" alt="">Araminix</a>
     <p>© <span id="year">2026</span> Araminix · No trackers, no cookies. Star and download counts come live from GitHub and npm.</p>
-    <nav aria-label="Elsewhere"><a href="${site.github}" rel="noopener" target="_blank">GitHub</a><a href="https://www.npmjs.com/org/araminix" rel="noopener" target="_blank">npm</a><a href="https://araminix.github.io/plantline/">plantline</a><a href="https://araminix.github.io/gridlingo/">Gridlingo</a><a href="https://amin-abbasi.github.io/" rel="noopener" target="_blank">Amin Abbasi</a></nav>
+    <nav aria-label="Elsewhere"><a href="${site.github}" rel="noopener" target="_blank">GitHub</a><a href="https://www.npmjs.com/org/araminix" rel="noopener" target="_blank">npm</a><a href="https://araminix.github.io/plantline/">plantline</a><a href="https://araminix.github.io/gridlingo/">Gridlingo</a><a href="https://araminix.github.io/medview/">MedView</a><a href="https://amin-abbasi.github.io/" rel="noopener" target="_blank">Amin Abbasi</a></nav>
   </div>
 </footer>
 </body>

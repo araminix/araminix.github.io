@@ -34,7 +34,7 @@ const gridlingoMedia = () => `
 
 const medviewMedia = () => `
 <div class="shots">
-  <figure class="frame back"><img src="assets/img/medview/map.webp" alt="MedView's visual map: a patient linked to two visits and the abnormal results found at each" width="1440" height="900" loading="lazy"></figure>
+  <figure class="frame back"><img src="assets/img/medview/scan.webp" alt="MedView's image viewer: a slice of a chest scan with brightness and contrast, beside the details of the study" width="1440" height="900" loading="lazy"></figure>
   <figure class="frame front">
     <img class="only-light" src="assets/img/medview/report.webp" alt="MedView's report: abnormal results first with their reference ranges, active conditions, allergies and a body map" width="1440" height="900" loading="lazy">
     <img class="only-dark" src="assets/img/medview/report-dark.webp" alt="The same report in the dark theme" width="1440" height="900" loading="lazy">
